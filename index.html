@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive personal expense tracker to manage spending, budgets and savings.">
+  <meta name="theme-color" content="#101827">
+  <title>SpendWise — Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="SpendWise home">
+        <span class="brand-mark">S</span><span>spend<span class="brand-light">wise</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link" href="#transactions"><span class="nav-icon">⇄</span> Transactions</a>
+        <a class="nav-link" href="#budgets"><span class="nav-icon">◷</span> Budgets</a>
+        <a class="nav-link" href="#insights"><span class="nav-icon">▥</span> Insights</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card">
+          <div class="tip-icon">✦</div>
+          <strong>Small steps add up.</strong>
+          <p>Track every expense to build better money habits.</p>
+        </div>
+        <button class="nav-link sidebar-export" id="sidebarExport"><span class="nav-icon">⇩</span> Export data</button>
+        <div class="profile">
+          <div class="avatar">SW</div>
+          <div><strong>My finances</strong><small>Personal account</small></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div>
+          <p class="eyebrow" id="todayLabel">PERSONAL FINANCE</p>
+          <h1>Good to see you <span class="wave">✦</span></h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" title="Toggle light/dark theme" aria-label="Toggle theme">☼</button>
+          <button class="primary-button" id="addTopButton"><span>＋</span> Add transaction</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Financial summary">
+        <article class="summary-card balance-card">
+          <div class="card-heading"><span>Total balance</span><span class="card-symbol">◈</span></div>
+          <div class="amount" id="totalBalance">₹0.00</div>
+          <div class="card-foot"><span class="status-dot"></span><span>Income minus expenses</span></div>
+          <div class="balance-decoration"></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-heading"><span>Total income</span><span class="metric-icon income-icon">↙</span></div>
+          <div class="amount" id="totalIncome">₹0.00</div>
+          <div class="card-foot"><span class="trend-up">↗</span><span>Money received</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-heading"><span>Total expenses</span><span class="metric-icon expense-icon">↗</span></div>
+          <div class="amount" id="totalExpense">₹0.00</div>
+          <div class="card-foot"><span class="trend-down">↗</span><span>Money spent</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-heading"><span>Savings rate</span><span class="metric-icon savings-icon">％</span></div>
+          <div class="amount" id="savingsRate">0%</div>
+          <div class="card-foot"><span>Income saved after expenses</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel spending-panel" id="insights">
+          <div class="panel-header">
+            <div><p class="eyebrow">YOUR MONEY, VISUALLY</p><h2>Spending overview</h2></div>
+            <select id="chartPeriod" class="select-control" aria-label="Chart period">
+              <option value="month">This month</option><option value="year">This year</option><option value="all">All time</option>
+            </select>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="spendingChart" aria-label="Income and expenses chart" role="img"></canvas>
+            <div class="chart-empty hidden" id="chartEmpty">Add transactions to see your spending trend.</div>
+          </div>
+          <div class="chart-legend"><span><i class="legend-dot income-dot"></i> Income</span><span><i class="legend-dot expense-dot"></i> Expenses</span></div>
+        </article>
+
+        <article class="panel category-panel">
+          <div class="panel-header">
+            <div><p class="eyebrow">WHERE IT GOES</p><h2>Top categories</h2></div>
+            <span class="muted-small" id="categoryPeriodLabel">This month</span>
+          </div>
+          <div class="category-content" id="categoryBreakdown">
+            <div class="empty-state compact">Your category breakdown will appear here.</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-header transaction-header">
+          <div><p class="eyebrow">YOUR ACTIVITY</p><h2>Recent transactions</h2></div>
+          <button class="text-button" id="viewAllButton">View all <span>→</span></button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input type="search" id="searchInput" placeholder="Search transactions..." aria-label="Search transactions"></label>
+          <select id="typeFilter" class="select-control"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select>
+          <select id="categoryFilter" class="select-control"><option value="all">All categories</option></select>
+          <select id="sortFilter" class="select-control"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="highest">Highest amount</option><option value="lowest">Lowest amount</option></select>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th class="align-right">AMOUNT</th><th></th></tr></thead>
+            <tbody id="transactionRows"></tbody>
+          </table>
+          <div class="empty-state hidden" id="transactionsEmpty">No transactions found. Add one to get started.</div>
+        </div>
+        <div class="table-footer"><span id="transactionCount">0 transactions</span><button class="text-button" id="clearFilters">Clear filters</button></div>
+      </section>
+
+      <section class="panel budget-panel" id="budgets">
+        <div class="panel-header">
+          <div><p class="eyebrow">STAY ON TRACK</p><h2>Monthly budgets</h2></div>
+          <button class="outline-button" id="manageBudgetButton">＋ Set budget</button>
+        </div>
+        <div class="budget-grid" id="budgetList">
+          <div class="empty-state compact">Set a monthly budget to monitor your spending.</div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>SpendWise · Personal finance, made clearer.</span><span>Your data stays in this browser.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="transactionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="transactionForm">
+      <div class="modal-header"><div><p class="eyebrow">RECORD YOUR MONEY</p><h2 id="modalTitle">Add transaction</h2></div><button type="button" class="close-button" data-close="transactionModal" aria-label="Close">×</button></div>
+      <input type="hidden" id="transactionId">
+      <div class="type-switch"><button type="button" class="type-option active" data-type="expense">Expense</button><button type="button" class="type-option" data-type="income">Income</button></div>
+      <div class="form-grid">
+        <label class="field full">Description<input id="description" type="text" placeholder="e.g. Grocery shopping" maxlength="60" required></label>
+        <label class="field">Amount (₹)<input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label>
+        <label class="field">Category<select id="category" required></select></label>
+        <label class="field">Date<input id="date" type="date" required></label>
+        <label class="field">Payment method<select id="payment"><option>UPI</option><option>Cash</option><option>Card</option><option>Bank transfer</option><option>Other</option></select></label>
+        <label class="field full">Notes <span class="optional">(optional)</span><textarea id="notes" rows="2" placeholder="Add a short note..."></textarea></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="outline-button" data-close="transactionModal">Cancel</button><button class="primary-button" type="submit" id="saveTransactionButton">Save transaction</button></div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop hidden" id="budgetModal" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+    <form class="modal small-modal" id="budgetForm">
+      <div class="modal-header"><div><p class="eyebrow">MONTHLY LIMIT</p><h2 id="budgetModalTitle">Set a category budget</h2></div><button type="button" class="close-button" data-close="budgetModal" aria-label="Close">×</button></div>
+      <label class="field">Category<select id="budgetCategory"></select></label>
+      <label class="field">Monthly limit (₹)<input id="budgetAmount" type="number" min="1" step="0.01" placeholder="e.g. 5000" required></label>
+      <div class="modal-actions"><button type="button" class="outline-button" data-close="budgetModal">Cancel</button><button class="primary-button" type="submit">Save budget</button></div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
